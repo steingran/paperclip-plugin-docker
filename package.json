@@ -1,0 +1,25 @@
+{
+  "name": "@paperclipai/plugin-docker",
+  "version": "0.1.0",
+  "description": "Least-privilege Docker sandbox provider for Paperclip environments",
+  "license": "MIT",
+  "homepage": "https://github.com/steingran/paperclip-plugin-docker#readme",
+  "bugs": { "url": "https://github.com/steingran/paperclip-plugin-docker/issues" },
+  "repository": { "type": "git", "url": "git+https://github.com/steingran/paperclip-plugin-docker.git" },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "publishConfig": { "access": "public" },
+  "files": ["dist", "Dockerfile.noble", "README.md"],
+  "paperclipPlugin": { "manifest": "./dist/manifest.js", "worker": "./dist/worker.js" },
+  "scripts": {
+    "build": "rm -rf dist && tsc",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --config vitest.config.ts",
+    "prepack": "npm run build"
+  },
+  "dependencies": { "@paperclipai/plugin-sdk": "^2026.707.0" },
+  "devDependencies": { "@types/node": "^24.6.0", "typescript": "^5.7.3", "vitest": "^4.1.8" }
+}

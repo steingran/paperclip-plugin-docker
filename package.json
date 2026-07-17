@@ -1,5 +1,5 @@
 {
-  "name": "@paperclipai/plugin-docker",
+  "name": "@paperclipai/docker-sandbox-provider",
   "version": "0.1.0",
   "description": "Least-privilege Docker sandbox provider for Paperclip environments",
   "license": "MIT",

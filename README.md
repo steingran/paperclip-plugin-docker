@@ -1,6 +1,6 @@
 # Paperclip Docker sandbox provider
 
-`@paperclipai/plugin-docker` is a first-party Docker environment provider for [Paperclip](https://github.com/paperclipai/paperclip). It creates a fresh, least-privilege container for each lease and gives Paperclip a managed service lifecycle inside that container.
+`@paperclipai/docker-sandbox-provider` is a first-party Docker environment provider for [Paperclip](https://github.com/paperclipai/paperclip). It creates a fresh, least-privilege container for each lease and gives Paperclip a managed service lifecycle inside that container.
 
 The plugin is intentionally optional: existing local and non-Docker sandbox providers retain their existing contracts.
 
@@ -32,8 +32,8 @@ docker build -t paperclip-noble-qa:24.04 -f Dockerfile.noble .
 Install from npm or a reviewed packed artifact:
 
 ```sh
-paperclipai plugin install @paperclipai/plugin-docker
-# or: paperclipai plugin install --local ./paperclipai-plugin-docker-0.1.0.tgz
+paperclipai plugin install @paperclipai/docker-sandbox-provider
+# or: paperclipai plugin install --local ./paperclipai-docker-sandbox-provider-0.1.0.tgz
 paperclipai plugin health paperclip.docker-sandbox-provider
 ```
 
@@ -55,7 +55,7 @@ npm pack
 
 The release workflow runs on pushes to `main` that affect publishable files and can also be started manually. It checks whether the package version already exists on npm before publishing, so the initial release is published once and a later maintenance release is published after updating `version` in `package.json`.
 
-Publishing uses npm provenance. Before the first release, configure npm trusted publishing for this GitHub repository (or set the repository's `NPM_TOKEN` secret if an npm token is required by your registry policy).
+Publishing uses npm provenance. Before the first release, configure npm trusted publishing for this GitHub repository (or set the repository's `NODE_AUTH_TOKEN` secret if an npm token is required by your registry policy).
 
 ## License
 
